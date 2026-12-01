@@ -38,7 +38,7 @@ const Filters = ({ toggleFiltersPanel }: { toggleFiltersPanel: () => void }) => 
   };
 
   return (
-    <div className="fixed top-20 bottom-4 left-14 z-[1000] bg-brand-surface rounded-2xl shadow-lg border border-brand-border w-80 flex flex-col">
+    <div className="fixed top-20 bottom-4 left-4 right-4 sm:left-14 sm:right-auto sm:w-80 z-[1000] bg-brand-surface rounded-2xl shadow-lg border border-brand-border flex flex-col">
       <div className="p-6 border-b border-brand-border">
         <div className="flex items-center justify-between">
           <h3 className="text-xl font-bold text-brand-text-primary">Фильтры и Поиск</h3>
