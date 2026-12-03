@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 const Header = () => {
   return (
     <header className="bg-brand-surface border-b border-brand-border z-[1001] relative">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-2 sm:px-4">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2 text-brand-text-primary">
             <div className="bg-brand-primary p-2 rounded-lg">
@@ -28,14 +28,14 @@ const Header = () => {
                 />
               </svg>
             </div>
-            <span className="font-bold text-lg">Map Assist</span>
+            <span className="font-bold whitespace-nowrap text-base sm:text-lg">Map Assist</span>
           </Link>
 
-          <nav className="flex items-center space-x-2">
+          <nav className="flex items-center space-x-1 sm:space-x-2">
             <NavLink
               to="/"
               className={({ isActive }) =>
-                `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                `px-2 sm:px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-brand-primary/10 text-brand-primary'
                     : 'text-brand-text-secondary hover:bg-brand-primary/10 hover:text-brand-primary'
@@ -47,7 +47,7 @@ const Header = () => {
             <NavLink
               to="/favorites"
               className={({ isActive }) =>
-                `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                `px-2 sm:px-4 py-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-brand-primary/10 text-brand-primary'
                     : 'text-brand-text-secondary hover:bg-brand-primary/10 hover:text-brand-primary'
