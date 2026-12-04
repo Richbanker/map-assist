@@ -7,6 +7,6 @@ export const categoryLabels: Record<PlaceCategory, string> = {
   entertainment: '🎮',
   culture: '🎭',
   nature: '🌳',
-  transport: '��',
+  transport: '🚌',
   other: '📍'
 }; 
