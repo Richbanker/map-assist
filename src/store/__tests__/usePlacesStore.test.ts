@@ -91,4 +91,40 @@ describe('usePlacesStore', () => {
     });
     expect(result.current.places[0].name).toBe('Updated Place');
   });
-}); 
+
+  test('keeps the selected place in sync when edited', () => {
+    act(() => {
+      usePlacesStore.setState({ places: [mockPlace], selectedPlace: mockPlace });
+      usePlacesStore.getState().updatePlace(mockPlace.id, { name: 'Renamed' });
+    });
+    const { places, selectedPlace } = usePlacesStore.getState();
+    expect(places[0].name).toBe('Renamed');
+    expect(selectedPlace?.name).toBe('Renamed');
+    expect(mockPlace.name).toBe('Test Place');
+  });
+
+  test('toggles favorite in both the list and selection', () => {
+    act(() => {
+      usePlacesStore.setState({ places: [mockPlace], selectedPlace: mockPlace });
+      usePlacesStore.getState().toggleFavorite(mockPlace.id);
+    });
+    expect(usePlacesStore.getState().places[0].isFavorite).toBe(true);
+    expect(usePlacesStore.getState().selectedPlace?.isFavorite).toBe(true);
+    act(() => usePlacesStore.getState().toggleFavorite(mockPlace.id));
+    expect(usePlacesStore.getState().places[0].isFavorite).toBe(false);
+    expect(usePlacesStore.getState().selectedPlace?.isFavorite).toBe(false);
+  });
+
+  test('preserves selection when another place is deleted and clears it when selected place is deleted', () => {
+    const other: Place = { ...mockPlace, id: '2' };
+    act(() => {
+      usePlacesStore.setState({ places: [mockPlace, other], selectedPlace: mockPlace });
+      usePlacesStore.getState().deletePlace(other.id);
+    });
+    expect(usePlacesStore.getState().places).toEqual([mockPlace]);
+    expect(usePlacesStore.getState().selectedPlace).toEqual(mockPlace);
+    act(() => usePlacesStore.getState().deletePlace(mockPlace.id));
+    expect(usePlacesStore.getState().places).toEqual([]);
+    expect(usePlacesStore.getState().selectedPlace).toBeNull();
+  });
+});
