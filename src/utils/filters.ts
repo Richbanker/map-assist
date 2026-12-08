@@ -11,15 +11,17 @@ export function applyFilters(places: Place[], filters: Filter): Place[] {
     filteredPlaces = filteredPlaces.filter(place => place.category === filters.category);
   }
 
+  const { rating, tags } = filters;
+
   // Фильтр по рейтингу
-  if (filters.rating) {
-    filteredPlaces = filteredPlaces.filter(place => place.rating >= filters.rating!);
+  if (rating) {
+    filteredPlaces = filteredPlaces.filter(place => place.rating >= rating);
   }
 
   // Фильтр по тегам
-  if (filters.tags && filters.tags.length > 0) {
+  if (tags?.length) {
     filteredPlaces = filteredPlaces.filter(place =>
-      filters.tags!.some(tag => place.tags.includes(tag))
+      tags.some(tag => place.tags.includes(tag))
     );
   }
 
