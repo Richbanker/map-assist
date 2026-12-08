@@ -10,7 +10,7 @@ const Sidebar = () => {
   const filteredPlaces = applyFilters(places, filters);
 
   return (
-    <div className="fixed right-4 top-20 bottom-4 z-[1000] bg-brand-surface rounded-2xl shadow-lg border border-brand-border w-96 flex flex-col">
+    <div className="fixed right-4 top-20 bottom-4 z-[1000] bg-brand-surface rounded-2xl shadow-lg border border-brand-border w-96 max-w-[calc(100%-2rem)] flex flex-col">
       <div className="p-6 border-b border-brand-border">
         <h2 className="text-xl font-bold text-brand-text-primary">
           Места рядом ({filteredPlaces.length})
