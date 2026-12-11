@@ -129,6 +129,9 @@ const PlacePage = () => {
                 </div>
               </div>
               <button
+                type="button"
+                aria-label="Избранное"
+                aria-pressed={favorite}
                 onClick={handleToggleFavorite}
                 className={`p-3 rounded-full transition-colors ${
                   favorite
