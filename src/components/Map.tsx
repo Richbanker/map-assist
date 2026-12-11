@@ -12,14 +12,17 @@ const MapUpdater = ({ selectedPlace, places }: { selectedPlace: Place | undefine
   const map = useMap();
 
   useEffect(() => {
-    if (selectedPlace) {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (selectedPlace && reduceMotion) {
+      map.setView(selectedPlace.coordinates, 15, { animate: false });
+    } else if (selectedPlace) {
       map.flyTo(selectedPlace.coordinates, 15, {
         animate: true,
         duration: 1.5,
       });
     } else if (places.length > 0) {
       const bounds = new LatLngBounds(places.map(p => p.coordinates));
-      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15, ...(reduceMotion ? { animate: false } : {}) });
     }
   }, [selectedPlace, places, map]);
 
