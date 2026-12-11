@@ -1,5 +1,5 @@
 import React from 'react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { usePlacesStore } from '../../store/usePlacesStore';
 import { PlaceCategory } from '../../types';
 
@@ -8,6 +8,7 @@ interface AddPlaceFormProps {
 }
 
 const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
+  const fieldId = useId();
   const { addPlace } = usePlacesStore();
   const [formData, setFormData] = useState({
     name: '',
@@ -78,12 +79,13 @@ const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor={`${fieldId}-0`} className="block text-sm font-medium text-gray-700 mb-2">
                 Название *
               </label>
               <input
                 type="text"
                 required
+                id={`${fieldId}-0`}
                 value={formData.name}
                 onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -92,10 +94,11 @@ const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor={`${fieldId}-1`} className="block text-sm font-medium text-gray-700 mb-2">
                 Описание
               </label>
               <textarea
+                id={`${fieldId}-1`}
                 value={formData.description}
                 onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                 rows={3}
@@ -105,10 +108,11 @@ const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor={`${fieldId}-2`} className="block text-sm font-medium text-gray-700 mb-2">
                 Категория
               </label>
               <select
+                id={`${fieldId}-2`}
                 value={formData.category}
                 onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value as PlaceCategory }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -122,11 +126,12 @@ const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor={`${fieldId}-3`} className="block text-sm font-medium text-gray-700 mb-2">
                 Адрес
               </label>
               <input
                 type="text"
+                id={`${fieldId}-3`}
                 value={formData.address}
                 onChange={(e) => setFormData(prev => ({ ...prev, address: e.target.value }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -135,7 +140,7 @@ const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor={`${fieldId}-4`} className="block text-sm font-medium text-gray-700 mb-2">
                 Рейтинг
               </label>
               <input
@@ -143,6 +148,7 @@ const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
                 min="1"
                 max="5"
                 step="0.1"
+                id={`${fieldId}-4`}
                 value={formData.rating}
                 onChange={(e) => setFormData(prev => ({ ...prev, rating: Number(e.target.value) }))}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -150,12 +156,13 @@ const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor={`${fieldId}-5`} className="block text-sm font-medium text-gray-700 mb-2">
                 Теги
               </label>
               <div className="flex space-x-2 mb-2">
                 <input
                   type="text"
+                  id={`${fieldId}-5`}
                   value={newTag}
                   onChange={(e) => setNewTag(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
@@ -179,6 +186,7 @@ const AddPlaceForm = ({ onClose }: AddPlaceFormProps) => {
                     {tag}
                     <button
                       type="button"
+                      aria-label={`Удалить тег ${tag}`}
                       onClick={() => handleRemoveTag(tag)}
                       className="ml-2 text-blue-600 hover:text-blue-800"
                     >
