@@ -17,6 +17,12 @@ describe('geographic distances', () => {
     expect(calculateDistance(0, 179.5, 0, -179.5)).toBeCloseTo(111.195, 2);
   });
 
+  it('returns a finite distance for antipodal coordinates', () => {
+    const distance = calculateDistance(-88.2, 0, 88.2, 180);
+    expect(Number.isFinite(distance)).toBe(true);
+    expect(distance).toBeCloseTo(Math.PI * 6371, 5);
+  });
+
   it('is symmetric', () => {
     expect(calculateDistance(55, 37, 60, 30)).toBeCloseTo(calculateDistance(60, 30, 55, 37), 8);
   });
