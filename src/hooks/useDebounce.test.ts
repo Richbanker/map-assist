@@ -27,6 +27,23 @@ describe('useDebounce', () => {
     expect(result.current).toBe('ab');
   });
 
+  it('preserves function values without invoking them', () => {
+    const first = jest.fn(() => 'first');
+    const second = jest.fn(() => 'second');
+    const { result, rerender } = renderHook(
+      ({ value }) => useDebounce(value, 500),
+      { initialProps: { value: first } }
+    );
+    expect(result.current).toBe(first);
+    rerender({ value: second });
+    act(() => { jest.advanceTimersByTime(499); });
+    expect(result.current).toBe(first);
+    act(() => { jest.advanceTimersByTime(1); });
+    expect(result.current).toBe(second);
+    expect(first).not.toHaveBeenCalled();
+    expect(second).not.toHaveBeenCalled();
+  });
+
   it('cancels the pending timer when the component unmounts', () => {
     const { rerender, unmount } = renderHook(
       ({ value }) => useDebounce(value, 500),
