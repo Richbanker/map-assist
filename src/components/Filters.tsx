@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { useFiltersStore } from '../store/useFiltersStore';
 import { usePlacesStore } from '../store/usePlacesStore';
 import { getUniqueCategories, getUniqueTags } from '../utils/filters';
@@ -9,6 +9,7 @@ const Filters = ({ toggleFiltersPanel }: { toggleFiltersPanel: () => void }) => 
   const { filters, setFilter, clearFilters } = useFiltersStore();
   const { initialPlaces, searchPlaces, isSearching, resetToInitial } = usePlacesStore();
   const [searchQuery, setSearchQuery] = useState('');
+  const fieldId = useId();
   
   // Дебаунсим и поисковый запрос, и радиус
   const debouncedSearchQuery = useDebounce(searchQuery, 500);
@@ -44,7 +45,7 @@ const Filters = ({ toggleFiltersPanel }: { toggleFiltersPanel: () => void }) => 
       <div className="p-6 border-b border-brand-border">
         <div className="flex items-center justify-between">
           <h3 className="text-xl font-bold text-brand-text-primary">Фильтры и Поиск</h3>
-          <button onClick={toggleFiltersPanel} className="text-brand-text-secondary hover:text-brand-primary">
+          <button type="button" aria-label="Закрыть фильтры" onClick={toggleFiltersPanel} className="text-brand-text-secondary hover:text-brand-primary">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -55,9 +56,10 @@ const Filters = ({ toggleFiltersPanel }: { toggleFiltersPanel: () => void }) => 
       <div className="p-6 space-y-6 overflow-y-auto flex-1">
         {/* Search */}
         <div>
-          <label className="block text-sm font-medium text-brand-text-primary mb-2">Глобальный поиск</label>
+          <label htmlFor={`${fieldId}-search`} className="block text-sm font-medium text-brand-text-primary mb-2">Глобальный поиск</label>
           <div className="relative">
             <input
+              id={`${fieldId}-search`}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -77,11 +79,11 @@ const Filters = ({ toggleFiltersPanel }: { toggleFiltersPanel: () => void }) => 
 
         {/* Radius Slider */}
         <div>
-          <label htmlFor="radius" className="block text-sm font-medium text-brand-text-primary mb-2">
+          <label htmlFor={`${fieldId}-radius`} className="block text-sm font-medium text-brand-text-primary mb-2">
             Радиус поиска: <span className="font-bold">{filters.radius} км</span>
           </label>
           <input
-            id="radius"
+            id={`${fieldId}-radius`}
             type="range"
             min="1"
             max="50"
@@ -94,8 +96,9 @@ const Filters = ({ toggleFiltersPanel }: { toggleFiltersPanel: () => void }) => 
 
         {/* Category */}
         <div>
-          <label className="block text-sm font-medium text-brand-text-primary mb-2">Категория</label>
+          <label htmlFor={`${fieldId}-category`} className="block text-sm font-medium text-brand-text-primary mb-2">Категория</label>
           <select
+            id={`${fieldId}-category`}
             value={filters.category || ''}
             onChange={(e) => setFilter('category', e.target.value as PlaceCategory)}
             className="w-full form-select rounded-md border-brand-border focus:ring-brand-primary focus:border-brand-primary transition"
@@ -109,8 +112,9 @@ const Filters = ({ toggleFiltersPanel }: { toggleFiltersPanel: () => void }) => 
 
         {/* Rating */}
         <div>
-          <label className="block text-sm font-medium text-brand-text-primary mb-2">Минимальный рейтинг</label>
+          <label htmlFor={`${fieldId}-rating`} className="block text-sm font-medium text-brand-text-primary mb-2">Минимальный рейтинг</label>
           <select
+            id={`${fieldId}-rating`}
             value={filters.rating || ''}
             onChange={(e) => setFilter('rating', e.target.value ? Number(e.target.value) : undefined)}
             className="w-full form-select rounded-md border-brand-border focus:ring-brand-primary focus:border-brand-primary transition"
