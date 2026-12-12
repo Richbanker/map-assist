@@ -17,7 +17,9 @@ export function calculateDistance(
     Math.sin(dLat/2) * Math.sin(dLat/2) +
     Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
     Math.sin(dLon/2) * Math.sin(dLon/2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  // Floating-point rounding can move the haversine outside [0, 1].
+  const clamped = Math.min(1, Math.max(0, a));
+  const c = 2 * Math.atan2(Math.sqrt(clamped), Math.sqrt(1 - clamped));
   return R * c;
 }
 
