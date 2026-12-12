@@ -92,6 +92,20 @@ describe('usePlacesStore', () => {
     expect(result.current.places[0].name).toBe('Updated Place');
   });
 
+  test('restores initial places for a two-character search', async () => {
+    const previous = usePlacesStore.getState();
+    try {
+      await act(async () => {
+        usePlacesStore.setState({ initialPlaces: [mockPlace], places: [], isSearching: true });
+        await usePlacesStore.getState().searchPlaces('  ab  ');
+      });
+      expect(usePlacesStore.getState().places).toEqual([mockPlace]);
+      expect(usePlacesStore.getState().isSearching).toBe(false);
+    } finally {
+      act(() => usePlacesStore.setState(previous));
+    }
+  });
+
   test('keeps the selected place in sync when edited', () => {
     act(() => {
       usePlacesStore.setState({ places: [mockPlace], selectedPlace: mockPlace });
