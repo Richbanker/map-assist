@@ -16,14 +16,17 @@ const PlaceMarker = ({ place, icon, isSelected = false, onClick }: PlaceMarkerPr
   const { addToFavorites, removeFromFavorites, isFavorite } = useFavoritesStore();
   const favorite = isFavorite(place.id);
 
-  // Создаем копию иконки, чтобы изменять ее стиль
-  const markerIcon = new Icon({ ...icon.options });
+  const markerIcon = React.useMemo(() => {
+    if (!isSelected) return icon;
 
-  if (isSelected) {
-    // Делаем иконку больше и ярче, если она выбрана
-    markerIcon.options.iconUrl = 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png';
-    markerIcon.options.iconSize = [35, 51];
-  }
+    return new Icon({
+      ...icon.options,
+      iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+      iconSize: [35, 51],
+      iconAnchor: [17.5, 51],
+      popupAnchor: [1, -44],
+    });
+  }, [icon, isSelected]);
 
   const handleToggleFavorite = (e: React.MouseEvent) => {
     e.preventDefault();
