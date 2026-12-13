@@ -25,7 +25,12 @@ const FavoritesPage = () => {
           <h1 className="text-3xl font-bold text-gray-900">Избранные места</h1>
           {favorites.length > 0 && (
             <button
-              onClick={clearFavorites}
+              type="button"
+              onClick={() => {
+                if (window.confirm('Удалить все места из избранного? Это действие нельзя отменить.')) {
+                  clearFavorites();
+                }
+              }}
               className="px-4 py-2 text-sm font-medium text-red-700 bg-red-100 border border-red-300 rounded-md hover:bg-red-200 transition-colors"
             >
               Очистить все
