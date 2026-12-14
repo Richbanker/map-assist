@@ -2,7 +2,7 @@ import { Link, NavLink } from 'react-router-dom';
 
 const Header = () => {
   return (
-    <header className="bg-brand-surface border-b border-brand-border z-[1001] relative">
+    <header className="atlas-header bg-brand-surface border-b border-brand-border relative">
       <div className="container mx-auto px-2 sm:px-4">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2 text-brand-text-primary">

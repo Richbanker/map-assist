@@ -40,11 +40,11 @@ const Filters = ({ toggleFiltersPanel }: { toggleFiltersPanel: () => void }) => 
   };
 
   return (
-    <div className="fixed top-20 bottom-4 left-4 right-4 sm:left-14 sm:right-auto sm:w-80 z-[1000] bg-brand-surface rounded-2xl shadow-lg border border-brand-border flex flex-col">
+    <div className="atlas-panel atlas-filters">
       <div className="p-6 border-b border-brand-border">
         <div className="flex items-center justify-between">
-          <h3 className="text-xl font-bold text-brand-text-primary">Фильтры и Поиск</h3>
-          <button onClick={toggleFiltersPanel} className="text-brand-text-secondary hover:text-brand-primary">
+          <h3 className="text-xl font-bold text-brand-text-primary">Фильтры и поиск</h3>
+          <button aria-label="Закрыть фильтры" onClick={toggleFiltersPanel} className="text-brand-text-secondary hover:text-brand-primary">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
