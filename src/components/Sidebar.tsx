@@ -4,7 +4,7 @@ import { applyFilters } from '../utils/filters';
 import PlaceCard from '../features/place/PlaceCard';
 
 const Sidebar = () => {
-  const { places, selectPlace, selectedPlace } = usePlacesStore();
+  const { places, selectPlace, selectedPlace, isSearching } = usePlacesStore();
   const { filters } = useFiltersStore();
   
   const filteredPlaces = applyFilters(places, filters);
@@ -13,11 +13,12 @@ const Sidebar = () => {
     <div className="atlas-panel atlas-places">
       <div className="p-6 border-b border-brand-border">
         <h2 className="text-xl font-bold text-brand-text-primary">
-          Места рядом ({filteredPlaces.length})
+          Места рядом
+          <span role="status">{isSearching ? ' — поиск…' : ` (${filteredPlaces.length})`}</span>
         </h2>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6 space-y-4">
+      <div className="flex-1 overflow-y-auto p-6 space-y-4" aria-busy={isSearching}>
         {filteredPlaces.length > 0 ? (
           filteredPlaces.map((place) => (
             <PlaceCard
@@ -27,7 +28,7 @@ const Sidebar = () => {
               isSelected={selectedPlace?.id === place.id}
             />
           ))
-        ) : (
+        ) : isSearching ? null : (
           <div className="text-center py-10">
             <p className="text-brand-text-secondary">Места не найдены</p>
             <p className="text-sm text-gray-400 mt-1">Попробуйте изменить фильтры</p>
