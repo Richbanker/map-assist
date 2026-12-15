@@ -18,14 +18,14 @@ const HomePage = () => {
   const toggleFiltersPanel = () => setIsFiltersOpen((prev) => !prev);
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="atlas-home">
       <Header />
-      <main className="flex-1 relative">
-        <Map />
+      <main className="atlas-workspace">
+        <div className="atlas-map"><Map /></div>
         {isFiltersOpen ? (
           <Filters toggleFiltersPanel={toggleFiltersPanel} />
         ) : (
-          <div className="fixed top-20 left-14 z-[1000] flex flex-col space-y-2">
+          <div className="atlas-tools">
             <button
               onClick={toggleFiltersPanel}
               className="bg-brand-surface p-3 rounded-full shadow-lg border border-brand-border hover:shadow-xl transition-all hover:bg-brand-primary/10"

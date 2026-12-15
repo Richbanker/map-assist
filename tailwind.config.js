@@ -12,14 +12,14 @@ export default {
         sans: ['Inter', ...defaultTheme.fontFamily.sans],
       },
       colors: {
-        'brand-background': '#B6D7A8',
-        'brand-surface': '#FFFFFF',    // White for cards
-        'brand-primary': '#6D83F2',   // Soft purple/blue
-        'brand-secondary': '#A8B1E3', // Lighter purple/blue
-        'brand-accent': '#F5A623',    // Muted orange for highlights
-        'brand-text-primary': '#212529', // Dark gray for text
-        'brand-text-secondary': '#495057', // Lighter gray for secondary text
-        'brand-border': '#E9ECEF',   // Light border color
+        'brand-background': '#ebe9dc',
+        'brand-surface': '#fbfaf4',    // White for cards
+        'brand-primary': '#2f624e',   // Soft purple/blue
+        'brand-secondary': '#c7dbc4', // Lighter purple/blue
+        'brand-accent': '#b65d36',    // Muted orange for highlights
+        'brand-text-primary': '#24382d', // Dark gray for text
+        'brand-text-secondary': '#4a6456', // Lighter gray for secondary text
+        'brand-border': '#d4ddcc',   // Light border color
       },
     },
   },
