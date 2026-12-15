@@ -47,7 +47,7 @@ export const usePlacesStore = create<PlacesState>((set, get) => ({
     const { radius } = useFiltersStore.getState().filters;
     const { userLocation } = get();
 
-    if (query.trim().length < 2) {
+    if (query.trim().length < 3) {
       set((state) => ({ places: state.initialPlaces, isSearching: false }));
       return;
     }
