@@ -56,6 +56,25 @@ describe('PlaceCard', () => {
     expect(mockOnToggleFavorite).toHaveBeenCalledWith('1');
   });
 
+  test('keeps favorite actions separate from opening the place', () => {
+    const onOpen = jest.fn();
+    renderWithRouter(
+      <PlaceCard place={mockPlace} onClick={onOpen} onToggleFavorite={mockOnToggleFavorite} />
+    );
+
+    const favorite = screen.getByRole('button', { name: 'Избранное: Test Place' });
+    expect(favorite).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(favorite);
+    expect(mockOnToggleFavorite).toHaveBeenCalledTimes(1);
+    expect(onOpen).not.toHaveBeenCalled();
+
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('href', '/place/1');
+    fireEvent.click(link);
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    expect(mockOnToggleFavorite).toHaveBeenCalledTimes(1);
+  });
+
   test('shows correct favorite icon based on store state', () => {
     // 1. Place не в избранном
     const { rerender } = renderWithRouter(<PlaceCard place={mockPlace} />);
