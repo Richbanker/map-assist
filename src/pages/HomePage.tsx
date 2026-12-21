@@ -1,19 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Header from '../components/Header';
 import Map from '../components/Map';
 import Filters from '../components/Filters';
 import Sidebar from '../components/Sidebar';
-import { usePlacesStore } from '../store/usePlacesStore';
 import MyLocationButton from '../components/MyLocationButton';
 
 const HomePage = () => {
-  const { fetchPlaces } = usePlacesStore();
   const [isFiltersOpen, setIsFiltersOpen] = useState(true);
-
-  useEffect(() => {
-    // При первой загрузке страницы, получаем начальные места
-    fetchPlaces();
-  }, [fetchPlaces]);
 
   const toggleFiltersPanel = () => setIsFiltersOpen((prev) => !prev);
 
